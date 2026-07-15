@@ -1,3 +1,10 @@
+# **Brand**
+
+| Attribute | Details |
+| ----- | ----- |
+| **Name** | Bambi |
+| **Colors** | Light brown, White |
+
 # **Requirements**
 
 | Module Name | Details |
