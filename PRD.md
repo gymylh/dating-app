@@ -32,11 +32,11 @@
 
 | Category | Requirements |
 | :---- | :---- |
-| **Platform** |  |
-| **Frontend** |  |
-| **Backend** |  |
-| **Database** |  |
-| **Version Control** |  |
-| **Code Quality** |  |
-| **Deployment** |  |
+| **Platform** | Web app |
+| **Frontend** | Next.js (App Router), TypeScript |
+| **Backend** | NestJS (separate app/repo) |
+| **Database** | PostgreSQL (Fly Postgres in production, Docker Compose locally), Prisma ORM |
+| **Version Control** | Git; GitHub (remote host, to be wired up later) |
+| **Code Quality** | Modular, well‑documented, with error handling |
+| **Deployment** | Fly.io — separate apps for frontend and backend, plus a Fly Postgres app |
 
