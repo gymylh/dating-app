@@ -3,7 +3,13 @@ const API_URL = process.env.API_URL ?? 'http://localhost:3001'
 export type ApiResult<T> = { ok: true; data: T } | { ok: false; error: string }
 
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> {
-  const response = await fetch(`${API_URL}${path}`, init)
+  let response: Response
+  try {
+    response = await fetch(`${API_URL}${path}`, init)
+  } catch {
+    return { ok: false, error: 'Something went wrong. Please try again.' }
+  }
+
   const body = await response.json().catch(() => null)
 
   if (!response.ok) {
