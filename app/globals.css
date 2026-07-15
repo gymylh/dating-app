@@ -1,0 +1,88 @@
+:root {
+  --color-brand-brown: #a9744f;
+  --color-brand-brown-light: #e7d7c9;
+  --color-white: #ffffff;
+  --color-text: #3a2c22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+.hero {
+  background: var(--color-brand-brown-light);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.hero h1 {
+  color: var(--color-brand-brown);
+  font-size: 3rem;
+  margin: 0;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 2rem;
+  background: var(--color-brand-brown);
+  color: var(--color-white);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.about {
+  padding: 3rem 2rem;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-brand-brown);
+}
+
+.auth-page {
+  max-width: 400px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}
+
+.auth-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-page label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-error {
+  color: #b3261e;
+}
+
+.profile-page {
+  max-width: 480px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.profile-page img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+}
