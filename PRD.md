@@ -36,7 +36,7 @@
 | **Frontend** | Next.js (App Router), TypeScript |
 | **Backend** | NestJS (separate app/repo) |
 | **Database** | PostgreSQL (Fly Postgres in production, Docker Compose locally), Prisma ORM |
-| **Version Control** | Git; GitHub (remote host, to be wired up later) |
+| **Version Control** | Git; GitHub — [dating-app](https://github.com/gymylh/dating-app) (frontend), [dating-app-backend](https://github.com/gymylh/dating-app-backend) (backend) |
 | **Code Quality** | Modular, well‑documented, with error handling |
 | **Deployment** | Fly.io — separate apps for frontend and backend, plus a Fly Postgres app |
 
