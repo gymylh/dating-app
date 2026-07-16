@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Card } from '@/components/ui/card'
+import { ThemeToggle } from '@/components/shared/ThemeToggle'
 
 const initialState: SignupState = { error: null }
 
@@ -23,6 +24,9 @@ export default function SignupPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-from/10 to-brand-to/10 px-4 py-12 dark:from-brand-from/5 dark:to-brand-to/5">
+      <div className="fixed right-4 top-4 z-50 rounded-full bg-white/90 shadow-soft dark:bg-gray-900/90">
+        <ThemeToggle />
+      </div>
       <Card className="w-full max-w-sm p-8">
         <h1 className="text-center text-2xl font-semibold text-gray-900 dark:text-gray-100">Create your Bambi account</h1>
         <form action={formAction} className="mt-6 flex flex-col gap-4">
