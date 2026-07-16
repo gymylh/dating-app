@@ -11,6 +11,7 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { markSentByMe } from '@/lib/notifications'
 
 const POLL_INTERVAL_MS = 3000
 const PAGE_SIZE = 20
@@ -100,6 +101,7 @@ export function ThreadView({
     }
 
     setMessages((current) => [...current, result.message as Message])
+    markSentByMe(matchId, result.message.body, result.message.createdAt)
     setInput('')
     setError(null)
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
