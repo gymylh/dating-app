@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import type { QueueFilters } from '@/types/discovery'
 import type { Profile } from '@/types/profile'
 import { fetchQueue, swipe } from './actions'
+import { SwipeCard } from './SwipeCard'
 
 const REFILL_THRESHOLD = 5
 
@@ -95,19 +96,7 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
       {!ownCity && <p className="filters-hint">Set your city in your profile to filter by distance.</p>}
 
       {top ? (
-        <div className="swipe-card">
-          {top.photoPath && (
-            <img src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${top.id}`} alt={`${top.name}'s profile photo`} />
-          )}
-          <h2>
-            {top.name}, {top.age}
-          </h2>
-          <p>{top.bio}</p>
-          <div className="swipe-actions">
-            <button onClick={() => handleSwipe(top, false)}>Skip</button>
-            <button onClick={() => handleSwipe(top, true)}>Like</button>
-          </div>
-        </div>
+        <SwipeCard profile={top} onSwipe={(liked) => handleSwipe(top, liked)} />
       ) : (
         <p className="empty-state">No more profiles. Try loosening your filters.</p>
       )}
