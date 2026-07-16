@@ -1,7 +1,9 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { Heart, X } from 'lucide-react'
 import type { Profile } from '@/types/profile'
+import { Button } from '@/components/ui/button'
 
 const SWIPE_THRESHOLD_PX = 100
 
@@ -39,7 +41,7 @@ export function SwipeCard({ profile, onSwipe }: { profile: Profile; onSwipe: (li
 
   return (
     <div
-      className="swipe-card"
+      className="touch-none select-none overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-soft"
       style={{
         transform: `translateX(${dragX}px) rotate(${rotation}deg)`,
         transition: dragging ? 'none' : 'transform 0.2s',
@@ -50,15 +52,32 @@ export function SwipeCard({ profile, onSwipe }: { profile: Profile; onSwipe: (li
       onPointerLeave={handlePointerUp}
     >
       {profile.photoPath && (
-        <img src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${profile.id}`} alt={`${profile.name}'s profile photo`} />
+        <img
+          src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${profile.id}`}
+          alt={`${profile.name}'s profile photo`}
+          className="h-80 w-full object-cover"
+        />
       )}
-      <h2>
-        {profile.name}, {profile.age}
-      </h2>
-      <p>{profile.bio}</p>
-      <div className="swipe-actions">
-        <button onClick={() => onSwipe(false)}>Skip</button>
-        <button onClick={() => onSwipe(true)}>Like</button>
+      <div className="p-5">
+        <h2 className="text-xl font-semibold text-gray-900">
+          {profile.name}, {profile.age}
+        </h2>
+        <p className="mt-2 text-sm text-gray-600">{profile.bio}</p>
+        <div className="mt-4 flex justify-center gap-4">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="border-red-300 text-red-500 hover:bg-red-50"
+            onClick={() => onSwipe(false)}
+            aria-label="Skip"
+          >
+            <X className="h-5 w-5" />
+          </Button>
+          <Button type="button" size="icon" onClick={() => onSwipe(true)} aria-label="Like">
+            <Heart className="h-5 w-5" />
+          </Button>
+        </div>
       </div>
     </div>
   )
