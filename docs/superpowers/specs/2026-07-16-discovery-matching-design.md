@@ -52,7 +52,7 @@ If either party in a distance comparison has no `city` set, distance is undefine
 | Endpoint | Auth | Purpose |
 | --- | --- | --- |
 | `GET /discovery/queue?minAge=&maxAge=&maxDistanceKm=` | JWT | Returns a batch of 20 candidate profiles: excludes self, excludes anyone already swiped (either direction), applies age filter and (if provided and caller has a `city`) distance filter, random order. Candidates without a `city` are excluded whenever `maxDistanceKm` is provided. |
-| `POST /discovery/swipe` `{ targetUserId, liked }` | JWT | Records the swipe. 409 if this pair was already swiped by the caller, 400 if `targetUserId` is self or doesn't exist. If `liked` and a reciprocal `liked = true` swipe already exists from the target, creates a `Match`. Returns `{ matched: boolean, matchId?: string }`. |
+| `POST /discovery/swipe` `{ targetUserId, liked }` | JWT | Records the swipe. 409 if this pair was already swiped by the caller, 400 if `targetUserId` is self, 404 if `targetUserId` doesn't exist. If `liked` and a reciprocal `liked = true` swipe already exists from the target, creates a `Match`. Returns `{ matched: boolean, matchId?: string }`. |
 | `GET /matches` | JWT | Lists the caller's matches: other user's `name`, `age`, `photoPath`, plus `matchedAt`. |
 | `DELETE /matches/:matchId` | JWT | Unmatch. 404 if the match doesn't exist or doesn't involve the caller. Deletes the `Match` row. |
 
