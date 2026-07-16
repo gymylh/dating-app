@@ -1,7 +1,7 @@
 import { jwtVerify } from 'jose'
 import { NextResponse, type NextRequest } from 'next/server'
 
-const PROTECTED_PREFIXES = ['/profile', '/discover', '/matches']
+const PROTECTED_PREFIXES = ['/profile', '/discover', '/matches', '/messages']
 const AUTH_COOKIE_NAME = 'bambi_token' // must match lib/auth-cookie.ts
 
 if (!process.env.JWT_SECRET) {
@@ -31,5 +31,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/profile/:path*', '/discover/:path*', '/matches/:path*'],
+  matcher: ['/profile/:path*', '/discover/:path*', '/matches/:path*', '/messages/:path*'],
 }

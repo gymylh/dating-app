@@ -5,4 +5,5 @@ export type MatchSummary = {
   name: string
   age: number | null
   photoPath: string | null
+  lastMessage: { body: string; createdAt: string } | null
 }
