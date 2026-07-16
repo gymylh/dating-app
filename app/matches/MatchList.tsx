@@ -31,7 +31,7 @@ export function MatchList({ initialMatches }: { initialMatches: MatchSummary[] }
 
   return (
     <div>
-      {error && <p className="mb-4 rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mb-4 rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600 dark:bg-red-950/40 dark:text-red-400">{error}</p>}
       <div className="flex flex-col gap-4">
         {matches.map((match) => (
           <Card key={match.matchId} className="flex flex-col items-center gap-2 p-4 text-center">
@@ -40,21 +40,21 @@ export function MatchList({ initialMatches }: { initialMatches: MatchSummary[] }
               alt={`${match.name}'s profile photo`}
               className="h-32 w-full rounded-xl"
             />
-            <h2 className="text-sm font-semibold text-gray-900">
+            <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
               {match.name}
               {match.age !== null ? `, ${match.age}` : ''}
             </h2>
-            <p className="text-xs text-gray-500">Matched {new Date(match.matchedAt).toLocaleDateString()}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Matched {new Date(match.matchedAt).toLocaleDateString()}</p>
             <div className="mt-2 flex w-full gap-2">
               <Link
                 href={`/messages/${match.matchId}`}
-                className="flex flex-1 items-center justify-center gap-1 rounded-full bg-gray-100 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200"
+                className="flex flex-1 items-center justify-center gap-1 rounded-full bg-gray-100 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
               >
                 <MessageCircle className="h-4 w-4" /> Message
               </Link>
               {confirmingId === match.matchId ? (
                 <div className="flex flex-1 flex-col gap-1">
-                  <p className="text-xs text-gray-500">Unmatch {match.name}?</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Unmatch {match.name}?</p>
                   <div className="flex gap-1">
                     <Button size="sm" variant="danger" className="flex-1" onClick={() => handleUnmatch(match.matchId)}>
                       Yes

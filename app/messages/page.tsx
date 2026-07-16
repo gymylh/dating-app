@@ -31,12 +31,12 @@ export default async function MessagesPage() {
       {sorted.length === 0 ? (
         <EmptyState icon={MessageCircle} message="No matches yet. Go swipe on the Discover page!" />
       ) : (
-        <div className="flex flex-col divide-y divide-gray-100">
+        <div className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800">
           {sorted.map((match) => (
             <Link
               key={match.matchId}
               href={`/messages/${match.matchId}`}
-              className="flex items-center gap-3 py-3 transition-colors hover:bg-gray-50"
+              className="flex items-center gap-3 py-3 transition-colors hover:bg-gray-50 dark:hover:bg-gray-900"
             >
               <Avatar className="h-12 w-12">
                 <AvatarImage
@@ -46,12 +46,12 @@ export default async function MessagesPage() {
                 <AvatarFallback>{match.name.charAt(0)}</AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">
-                <h2 className="truncate text-sm font-semibold text-gray-900">{match.name}</h2>
-                <p className="truncate text-sm text-gray-500">
+                <h2 className="truncate text-sm font-semibold text-gray-900 dark:text-gray-100">{match.name}</h2>
+                <p className="truncate text-sm text-gray-500 dark:text-gray-400">
                   {match.lastMessage ? match.lastMessage.body : 'Say hello!'}
                 </p>
               </div>
-              <span className="shrink-0 text-xs text-gray-400">
+              <span className="shrink-0 text-xs text-gray-400 dark:text-gray-600">
                 {new Date(match.lastMessage?.createdAt ?? match.matchedAt).toLocaleDateString()}
               </span>
             </Link>

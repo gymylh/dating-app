@@ -123,8 +123,8 @@ export function ThreadView({
 
   return (
     <AppShell withNav={false} withHeader={false}>
-      <div className="flex items-center gap-3 border-b border-gray-100 pb-3">
-        <Link href="/messages" aria-label="Back to messages" className="text-gray-400 hover:text-gray-600">
+      <div className="flex items-center gap-3 border-b border-gray-100 pb-3 dark:border-gray-800">
+        <Link href="/messages" aria-label="Back to messages" className="text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300">
           <ArrowLeft className="h-5 w-5" />
         </Link>
         <Avatar className="h-10 w-10">
@@ -136,7 +136,7 @@ export function ThreadView({
           )}
           <AvatarFallback>{otherUserName.charAt(0)}</AvatarFallback>
         </Avatar>
-        <h1 className="text-base font-semibold text-gray-900">{otherUserName}</h1>
+        <h1 className="text-base font-semibold text-gray-900 dark:text-gray-100">{otherUserName}</h1>
       </div>
 
       <div className="flex flex-1 flex-col gap-2 overflow-y-auto py-4">
@@ -146,7 +146,7 @@ export function ThreadView({
           </Button>
         )}
         {messages.length === 0 && (
-          <p className="py-8 text-center text-sm text-gray-400">No messages yet. Say hello!</p>
+          <p className="py-8 text-center text-sm text-gray-400 dark:text-gray-600">No messages yet. Say hello!</p>
         )}
         {messages.map((message) => (
           <p
@@ -155,7 +155,7 @@ export function ThreadView({
               'max-w-[75%] rounded-2xl px-4 py-2 text-sm',
               message.senderId === ownUserId
                 ? 'self-end rounded-br-md bg-gradient-to-r from-brand-from to-brand-to text-white'
-                : 'self-start rounded-bl-md bg-gray-100 text-gray-900'
+                : 'self-start rounded-bl-md bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-gray-100'
             )}
           >
             {message.body}
@@ -164,9 +164,9 @@ export function ThreadView({
         <div ref={bottomRef} />
       </div>
 
-      {error && <p className="rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600 dark:bg-red-950/40 dark:text-red-400">{error}</p>}
 
-      <form onSubmit={handleSend} className="flex gap-2 border-t border-gray-100 pt-3">
+      <form onSubmit={handleSend} className="flex gap-2 border-t border-gray-100 pt-3 dark:border-gray-800">
         <Input
           type="text"
           value={input}
