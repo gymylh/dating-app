@@ -8,9 +8,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-gradient-to-r from-brand-from to-brand-to text-white shadow-soft hover:brightness-105',
-        outline: 'border border-gray-300 bg-white text-gray-900 hover:bg-gray-50',
-        ghost: 'text-gray-700 hover:bg-gray-100',
-        danger: 'border border-red-300 text-red-600 hover:bg-red-50',
+        outline: 'border border-gray-300 bg-white text-gray-900 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800',
+        ghost: 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800',
+        danger: 'border border-red-300 text-red-600 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950',
       },
       size: {
         default: 'h-11 px-6',
