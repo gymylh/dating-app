@@ -4,22 +4,26 @@ import { apiFetch } from '@/lib/api'
 import { getAuthCookie } from '@/lib/auth-cookie'
 import type { MatchSummary } from '@/types/match'
 
-export async function getNotificationFeed(): Promise<{ ownUserId: string; matches: MatchSummary[] } | null> {
+export async function getOwnUserId(): Promise<string | null> {
   const token = getAuthCookie()
   if (!token) return null
 
-  const [matchesResult, ownResult] = await Promise.all([
-    apiFetch<MatchSummary[]>('/matches', {
-      headers: { Authorization: `Bearer ${token}` },
-      cache: 'no-store',
-    }),
-    apiFetch<{ id: string }>('/profiles/me', {
-      headers: { Authorization: `Bearer ${token}` },
-      cache: 'no-store',
-    }),
-  ])
+  const result = await apiFetch<{ id: string }>('/profiles/me', {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: 'no-store',
+  })
 
-  if (!matchesResult.ok || !ownResult.ok) return null
+  return result.ok ? result.data.id : null
+}
 
-  return { ownUserId: ownResult.data.id, matches: matchesResult.data }
+export async function getMatchesSnapshot(): Promise<MatchSummary[] | null> {
+  const token = getAuthCookie()
+  if (!token) return null
+
+  const result = await apiFetch<MatchSummary[]>('/matches', {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: 'no-store',
+  })
+
+  return result.ok ? result.data : null
 }
