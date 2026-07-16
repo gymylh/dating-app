@@ -36,10 +36,10 @@ export default async function ProfilePage() {
           <AvatarImage src={photoUrl} alt={`${profile.name}'s profile photo`} />
           <AvatarFallback>{profile.name.charAt(0)}</AvatarFallback>
         </Avatar>
-        <h1 className="mt-2 text-xl font-semibold text-gray-900">{profile.name}</h1>
-        <p className="text-sm text-gray-500">Age {profile.age}</p>
-        {profile.bio && <p className="text-sm text-gray-600">{profile.bio}</p>}
-        {profile.city && <p className="text-sm text-gray-500">{profile.city}</p>}
+        <h1 className="mt-2 text-xl font-semibold text-gray-900 dark:text-gray-100">{profile.name}</h1>
+        <p className="text-sm text-gray-500 dark:text-gray-400">Age {profile.age}</p>
+        {profile.bio && <p className="text-sm text-gray-600 dark:text-gray-400">{profile.bio}</p>}
+        {profile.city && <p className="text-sm text-gray-500 dark:text-gray-400">{profile.city}</p>}
         <div className="mt-6 flex w-full flex-col gap-2">
           <Link href="/profile/edit" className={cn(buttonVariants({ variant: 'outline' }), 'w-full')}>
             Edit profile
