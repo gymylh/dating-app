@@ -8,7 +8,7 @@ import type { Message } from '@/types/message'
 export async function listMessages(
   matchId: string,
   cursor?: { before?: string; after?: string }
-): Promise<Message[]> {
+): Promise<{ messages: Message[]; gone: boolean }> {
   const token = getAuthCookie()
   if (!token) {
     redirect('/login')
@@ -24,13 +24,16 @@ export async function listMessages(
     cache: 'no-store',
   })
 
-  return result.ok ? result.data : []
+  if (result.ok) {
+    return { messages: result.data, gone: false }
+  }
+  return { messages: [], gone: result.status === 404 }
 }
 
 export async function sendMessage(
   matchId: string,
   body: string
-): Promise<{ message: Message | null; error: string | null }> {
+): Promise<{ message: Message | null; error: string | null; gone: boolean }> {
   const token = getAuthCookie()
   if (!token) {
     redirect('/login')
@@ -42,5 +45,8 @@ export async function sendMessage(
     body: JSON.stringify({ body }),
   })
 
-  return result.ok ? { message: result.data, error: null } : { message: null, error: result.error }
+  if (result.ok) {
+    return { message: result.data, error: null, gone: false }
+  }
+  return { message: null, error: result.error, gone: result.status === 404 }
 }

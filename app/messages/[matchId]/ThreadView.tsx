@@ -28,8 +28,10 @@ export function ThreadView({
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [isGone, setIsGone] = useState(false)
   const lastIdRef = useRef<string | undefined>(initialMessages[initialMessages.length - 1]?.id)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const intervalRef = useRef<ReturnType<typeof setInterval>>()
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView()
@@ -40,23 +42,33 @@ export function ThreadView({
   }, [messages])
 
   useEffect(() => {
-    const interval = setInterval(async () => {
-      const newer = await listMessages(matchId, lastIdRef.current ? { after: lastIdRef.current } : undefined)
-      if (newer.length > 0) {
-        setMessages((current) => [...current, ...newer])
+    intervalRef.current = setInterval(async () => {
+      const result = await listMessages(matchId, lastIdRef.current ? { after: lastIdRef.current } : undefined)
+      if (result.gone) {
+        setIsGone(true)
+        clearInterval(intervalRef.current)
+        return
+      }
+      if (result.messages.length > 0) {
+        setMessages((current) => [...current, ...result.messages])
         bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
       }
     }, POLL_INTERVAL_MS)
-    return () => clearInterval(interval)
+    return () => clearInterval(intervalRef.current)
   }, [matchId])
 
   async function handleLoadOlder() {
     const firstId = messages[0]?.id
     if (!firstId) return
     setLoadingOlder(true)
-    const older = await listMessages(matchId, { before: firstId })
-    setMessages((current) => [...older, ...current])
-    setHasMoreOlder(older.length === PAGE_SIZE)
+    const result = await listMessages(matchId, { before: firstId })
+    if (result.gone) {
+      setIsGone(true)
+      setLoadingOlder(false)
+      return
+    }
+    setMessages((current) => [...result.messages, ...current])
+    setHasMoreOlder(result.messages.length === PAGE_SIZE)
     setLoadingOlder(false)
   }
 
@@ -69,6 +81,11 @@ export function ThreadView({
     const result = await sendMessage(matchId, trimmed)
     setSending(false)
 
+    if (result.gone) {
+      setIsGone(true)
+      return
+    }
+
     if (!result.message) {
       setError(result.error ?? 'Something went wrong. Please try again.')
       return
@@ -78,6 +95,15 @@ export function ThreadView({
     setInput('')
     setError(null)
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  if (isGone) {
+    return (
+      <main className="message-thread">
+        <p className="empty-state">This conversation is no longer available.</p>
+        <a href="/messages">Back to messages</a>
+      </main>
+    )
   }
 
   return (
