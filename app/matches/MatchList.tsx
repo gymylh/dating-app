@@ -1,8 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
+import { Heart, MessageCircle } from 'lucide-react'
 import type { MatchSummary } from '@/types/match'
 import { unmatch } from './actions'
+import { EmptyState } from '@/components/shared/EmptyState'
+import { Card } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 
 export function MatchList({ initialMatches }: { initialMatches: MatchSummary[] }) {
   const [matches, setMatches] = useState(initialMatches)
@@ -20,37 +25,60 @@ export function MatchList({ initialMatches }: { initialMatches: MatchSummary[] }
   }
 
   if (matches.length === 0) {
-    return <p className="empty-state">No matches yet. Go swipe on the Discover page!</p>
+    return <EmptyState icon={Heart} message="No matches yet. Go swipe on the Discover page!" />
   }
 
   return (
-    <div className="matches-page">
-      {error && <p className="form-error">{error}</p>}
-      {matches.map((match) => (
-        <div className="match-card" key={match.matchId}>
-          {match.photoPath && (
-            <img
-              src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${match.userId}`}
-              alt={`${match.name}'s profile photo`}
-            />
-          )}
-          <h2>
-            {match.name}
-            {match.age !== null ? `, ${match.age}` : ''}
-          </h2>
-          <p>Matched {new Date(match.matchedAt).toLocaleDateString()}</p>
-          <a href={`/messages/${match.matchId}`}>Message</a>
-          {confirmingId === match.matchId ? (
-            <div className="unmatch-confirm">
-              <p>Unmatch {match.name}?</p>
-              <button onClick={() => handleUnmatch(match.matchId)}>Yes, unmatch</button>
-              <button onClick={() => setConfirmingId(null)}>Cancel</button>
+    <div>
+      {error && <p className="mb-4 rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600">{error}</p>}
+      <div className="grid grid-cols-2 gap-4">
+        {matches.map((match) => (
+          <Card key={match.matchId} className="flex flex-col items-center gap-2 p-4 text-center">
+            {match.photoPath && (
+              <img
+                src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${match.userId}`}
+                alt={`${match.name}'s profile photo`}
+                className="h-32 w-full rounded-xl object-cover"
+              />
+            )}
+            <h2 className="text-sm font-semibold text-gray-900">
+              {match.name}
+              {match.age !== null ? `, ${match.age}` : ''}
+            </h2>
+            <p className="text-xs text-gray-500">Matched {new Date(match.matchedAt).toLocaleDateString()}</p>
+            <div className="mt-2 flex w-full gap-2">
+              <Link
+                href={`/messages/${match.matchId}`}
+                className="flex flex-1 items-center justify-center gap-1 rounded-full bg-gray-100 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200"
+              >
+                <MessageCircle className="h-4 w-4" /> Message
+              </Link>
+              {confirmingId === match.matchId ? (
+                <div className="flex flex-1 flex-col gap-1">
+                  <p className="text-xs text-gray-500">Unmatch {match.name}?</p>
+                  <div className="flex gap-1">
+                    <Button size="sm" variant="danger" className="flex-1" onClick={() => handleUnmatch(match.matchId)}>
+                      Yes
+                    </Button>
+                    <Button size="sm" variant="ghost" className="flex-1" onClick={() => setConfirmingId(null)}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="flex-1"
+                  onClick={() => setConfirmingId(match.matchId)}
+                >
+                  Unmatch
+                </Button>
+              )}
             </div>
-          ) : (
-            <button onClick={() => setConfirmingId(match.matchId)}>Unmatch</button>
-          )}
-        </div>
-      ))}
+          </Card>
+        ))}
+      </div>
     </div>
   )
 }
