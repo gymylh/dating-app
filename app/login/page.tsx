@@ -22,22 +22,22 @@ export default function LoginPage() {
   const [state, formAction] = useFormState(login, initialState)
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-from/10 to-brand-to/10 px-4">
+    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-from/10 to-brand-to/10 px-4 dark:from-brand-from/5 dark:to-brand-to/5">
       <Card className="w-full max-w-sm p-8">
-        <h1 className="text-center text-2xl font-semibold text-gray-900">Log in to Bambi</h1>
+        <h1 className="text-center text-2xl font-semibold text-gray-900 dark:text-gray-100">Log in to Bambi</h1>
         <form action={formAction} className="mt-6 flex flex-col gap-4">
-          <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
+          <label className="flex flex-col gap-1 text-sm font-medium text-gray-700 dark:text-gray-300">
             Email
             <Input type="email" name="email" required />
           </label>
-          <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
+          <label className="flex flex-col gap-1 text-sm font-medium text-gray-700 dark:text-gray-300">
             Password
             <Input type="password" name="password" required />
           </label>
-          {state.error && <p className="rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600">{state.error}</p>}
+          {state.error && <p className="rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600 dark:bg-red-950/40 dark:text-red-400">{state.error}</p>}
           <SubmitButton />
         </form>
-        <p className="mt-6 text-center text-sm text-gray-500">
+        <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
           No account?{' '}
           <Link href="/signup" className="font-medium text-brand">
             Sign up
