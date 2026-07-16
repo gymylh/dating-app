@@ -14,10 +14,18 @@ export async function updateProfile(_prevState: EditProfileState, formData: Form
     redirect('/login')
   }
 
+  const payload = new FormData()
+  payload.set('name', formData.get('name') ?? '')
+  payload.set('bio', formData.get('bio') ?? '')
+  const photo = formData.get('photo')
+  if (photo instanceof File && photo.size > 0) {
+    payload.set('photo', photo)
+  }
+
   const result = await apiFetch('/profiles/me', {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${token}` },
-    body: formData,
+    body: payload,
   })
 
   if (!result.ok) {
