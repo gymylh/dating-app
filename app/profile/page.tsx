@@ -26,7 +26,7 @@ export default async function ProfilePage() {
   return (
     <main className="profile-page">
       <nav className="page-nav">
-        <a href="/discover">Discover</a> · <a href="/matches">Matches</a>
+        <a href="/discover">Discover</a> · <a href="/matches">Matches</a> · <a href="/messages">Messages</a>
       </nav>
       <img src={photoUrl} alt={`${profile.name}'s profile photo`} />
       <h1>{profile.name}</h1>

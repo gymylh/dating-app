@@ -39,6 +39,7 @@ export function MatchList({ initialMatches }: { initialMatches: MatchSummary[] }
             {match.age !== null ? `, ${match.age}` : ''}
           </h2>
           <p>Matched {new Date(match.matchedAt).toLocaleDateString()}</p>
+          <a href={`/messages/${match.matchId}`}>Message</a>
           {confirmingId === match.matchId ? (
             <div className="unmatch-confirm">
               <p>Unmatch {match.name}?</p>

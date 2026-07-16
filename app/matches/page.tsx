@@ -18,7 +18,7 @@ export default async function MatchesPage() {
   return (
     <main>
       <nav className="page-nav">
-        <a href="/profile">My profile</a> · <a href="/discover">Discover</a>
+        <a href="/profile">My profile</a> · <a href="/discover">Discover</a> · <a href="/messages">Messages</a>
       </nav>
       <MatchList initialMatches={result.ok ? result.data : []} />
     </main>

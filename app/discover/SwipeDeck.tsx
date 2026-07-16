@@ -61,7 +61,7 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
   return (
     <main className="discover-page">
       <nav className="page-nav">
-        <a href="/profile">My profile</a> · <a href="/matches">Matches</a>
+        <a href="/profile">My profile</a> · <a href="/matches">Matches</a> · <a href="/messages">Messages</a>
       </nav>
 
       <form
