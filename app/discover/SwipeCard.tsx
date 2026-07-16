@@ -42,7 +42,7 @@ export function SwipeCard({ profile, onSwipe }: { profile: Profile; onSwipe: (li
 
   return (
     <div
-      className="touch-none select-none overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-soft"
+      className="touch-none select-none overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-soft dark:border-gray-800 dark:bg-gray-900"
       style={{
         transform: `translateX(${dragX}px) rotate(${rotation}deg)`,
         transition: dragging ? 'none' : 'transform 0.2s',
@@ -58,16 +58,16 @@ export function SwipeCard({ profile, onSwipe }: { profile: Profile; onSwipe: (li
         className="h-80 w-full"
       />
       <div className="p-5">
-        <h2 className="text-xl font-semibold text-gray-900">
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
           {profile.name}, {profile.age}
         </h2>
-        <p className="mt-2 text-sm text-gray-600">{profile.bio}</p>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{profile.bio}</p>
         <div className="mt-4 flex justify-center gap-4">
           <Button
             type="button"
             variant="outline"
             size="icon"
-            className="border-red-300 text-red-500 hover:bg-red-50"
+            className="border-red-300 text-red-500 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
             onClick={() => onSwipe(false)}
             aria-label="Skip"
           >

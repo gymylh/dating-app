@@ -73,7 +73,7 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
           applyFilters()
         }}
       >
-        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600">
+        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600 dark:text-gray-400">
           Min age
           <Input
             type="number"
@@ -83,7 +83,7 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
             className="h-9 w-20"
           />
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600">
+        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600 dark:text-gray-400">
           Max age
           <Input
             type="number"
@@ -93,7 +93,7 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
             className="h-9 w-20"
           />
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600">
+        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600 dark:text-gray-400">
           Max distance (km)
           <Input
             type="number"
@@ -109,7 +109,7 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
         </Button>
       </form>
       {!ownCity && (
-        <p className="mt-2 text-center text-xs text-gray-400">Set your city in your profile to filter by distance.</p>
+        <p className="mt-2 text-center text-xs text-gray-400 dark:text-gray-600">Set your city in your profile to filter by distance.</p>
       )}
 
       <div className="mt-6">
