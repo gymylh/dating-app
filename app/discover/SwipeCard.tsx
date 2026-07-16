@@ -13,6 +13,7 @@ export function SwipeCard({ profile, onSwipe }: { profile: Profile; onSwipe: (li
   function handlePointerDown(e: React.PointerEvent) {
     setDragging(true)
     startX.current = e.clientX
+    e.currentTarget.setPointerCapture(e.pointerId)
   }
 
   function handlePointerMove(e: React.PointerEvent) {
@@ -20,7 +21,7 @@ export function SwipeCard({ profile, onSwipe }: { profile: Profile; onSwipe: (li
     setDragX(e.clientX - startX.current)
   }
 
-  function handlePointerUp() {
+  function handlePointerUp(e: React.PointerEvent) {
     if (!dragging) return
     setDragging(false)
     if (dragX > SWIPE_THRESHOLD_PX) {
@@ -29,6 +30,9 @@ export function SwipeCard({ profile, onSwipe }: { profile: Profile; onSwipe: (li
       onSwipe(false)
     }
     setDragX(0)
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId)
+    }
   }
 
   const rotation = dragX / 10
