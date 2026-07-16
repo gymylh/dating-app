@@ -1,8 +1,16 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { ArrowLeft, MessageCircle, Send } from 'lucide-react'
 import type { Message } from '@/types/message'
 import { listMessages, sendMessage } from './actions'
+import { AppShell } from '@/components/shared/AppShell'
+import { EmptyState } from '@/components/shared/EmptyState'
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 const POLL_INTERVAL_MS = 3000
 const PAGE_SIZE = 20
@@ -99,39 +107,56 @@ export function ThreadView({
 
   if (isGone) {
     return (
-      <main className="message-thread">
-        <p className="empty-state">This conversation is no longer available.</p>
-        <a href="/messages">Back to messages</a>
-      </main>
+      <AppShell withNav={false}>
+        <EmptyState
+          icon={MessageCircle}
+          message="This conversation is no longer available."
+          action={
+            <Link href="/messages" className="text-sm font-medium text-brand">
+              Back to messages
+            </Link>
+          }
+        />
+      </AppShell>
     )
   }
 
   return (
-    <main className="message-thread">
-      <nav className="page-nav">
-        <a href="/messages">Back to messages</a>
-      </nav>
-      <div className="thread-header">
-        {otherUserPhotoPath && (
-          <img
-            src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${otherUserId}`}
-            alt={`${otherUserName}'s profile photo`}
-          />
-        )}
-        <h1>{otherUserName}</h1>
+    <AppShell withNav={false}>
+      <div className="flex items-center gap-3 border-b border-gray-100 pb-3">
+        <Link href="/messages" aria-label="Back to messages" className="text-gray-400 hover:text-gray-600">
+          <ArrowLeft className="h-5 w-5" />
+        </Link>
+        <Avatar className="h-10 w-10">
+          {otherUserPhotoPath && (
+            <AvatarImage
+              src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${otherUserId}`}
+              alt={`${otherUserName}'s profile photo`}
+            />
+          )}
+          <AvatarFallback>{otherUserName.charAt(0)}</AvatarFallback>
+        </Avatar>
+        <h1 className="text-base font-semibold text-gray-900">{otherUserName}</h1>
       </div>
 
-      <div className="message-list">
+      <div className="flex flex-1 flex-col gap-2 overflow-y-auto py-4">
         {hasMoreOlder && (
-          <button onClick={handleLoadOlder} disabled={loadingOlder}>
+          <Button variant="ghost" size="sm" onClick={handleLoadOlder} disabled={loadingOlder} className="mx-auto">
             {loadingOlder ? 'Loading…' : 'Load older messages'}
-          </button>
+          </Button>
         )}
-        {messages.length === 0 && <p className="empty-state">No messages yet. Say hello!</p>}
+        {messages.length === 0 && (
+          <p className="py-8 text-center text-sm text-gray-400">No messages yet. Say hello!</p>
+        )}
         {messages.map((message) => (
           <p
             key={message.id}
-            className={message.senderId === ownUserId ? 'message-bubble message-bubble-self' : 'message-bubble'}
+            className={cn(
+              'max-w-[75%] rounded-2xl px-4 py-2 text-sm',
+              message.senderId === ownUserId
+                ? 'self-end rounded-br-md bg-gradient-to-r from-brand-from to-brand-to text-white'
+                : 'self-start rounded-bl-md bg-gray-100 text-gray-900'
+            )}
           >
             {message.body}
           </p>
@@ -139,19 +164,20 @@ export function ThreadView({
         <div ref={bottomRef} />
       </div>
 
-      {error && <p className="form-error">{error}</p>}
+      {error && <p className="rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600">{error}</p>}
 
-      <form className="message-composer" onSubmit={handleSend}>
-        <input
+      <form onSubmit={handleSend} className="flex gap-2 border-t border-gray-100 pt-3">
+        <Input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type a message"
+          className="flex-1"
         />
-        <button type="submit" disabled={sending || !input.trim()}>
-          Send
-        </button>
+        <Button type="submit" size="icon" disabled={sending || !input.trim()} aria-label="Send">
+          <Send className="h-4 w-4" />
+        </Button>
       </form>
-    </main>
+    </AppShell>
   )
 }

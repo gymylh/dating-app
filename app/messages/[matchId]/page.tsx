@@ -1,10 +1,14 @@
 import { redirect } from 'next/navigation'
+import Link from 'next/link'
+import { MessageCircle } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { getAuthCookie } from '@/lib/auth-cookie'
 import type { MatchSummary } from '@/types/match'
 import type { Message } from '@/types/message'
 import type { Profile } from '@/types/profile'
 import { ThreadView } from './ThreadView'
+import { AppShell } from '@/components/shared/AppShell'
+import { EmptyState } from '@/components/shared/EmptyState'
 
 export default async function ThreadPage({ params }: { params: { matchId: string } }) {
   const token = getAuthCookie()
@@ -31,10 +35,17 @@ export default async function ThreadPage({ params }: { params: { matchId: string
 
   if (!match || !messagesResult.ok || !ownResult.ok) {
     return (
-      <main className="message-thread">
-        <p className="empty-state">This conversation is no longer available.</p>
-        <a href="/messages">Back to messages</a>
-      </main>
+      <AppShell withNav={false}>
+        <EmptyState
+          icon={MessageCircle}
+          message="This conversation is no longer available."
+          action={
+            <Link href="/messages" className="text-sm font-medium text-brand">
+              Back to messages
+            </Link>
+          }
+        />
+      </AppShell>
     )
   }
 
