@@ -107,7 +107,7 @@ export function ThreadView({
 
   if (isGone) {
     return (
-      <AppShell withNav={false}>
+      <AppShell withNav={false} withHeader={false}>
         <EmptyState
           icon={MessageCircle}
           message="This conversation is no longer available."
@@ -122,7 +122,7 @@ export function ThreadView({
   }
 
   return (
-    <AppShell withNav={false}>
+    <AppShell withNav={false} withHeader={false}>
       <div className="flex items-center gap-3 border-b border-gray-100 pb-3">
         <Link href="/messages" aria-label="Back to messages" className="text-gray-400 hover:text-gray-600">
           <ArrowLeft className="h-5 w-5" />

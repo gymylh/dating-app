@@ -35,7 +35,7 @@ export default async function ThreadPage({ params }: { params: { matchId: string
 
   if (!match || !messagesResult.ok || !ownResult.ok) {
     return (
-      <AppShell withNav={false}>
+      <AppShell withNav={false} withHeader={false}>
         <EmptyState
           icon={MessageCircle}
           message="This conversation is no longer available."

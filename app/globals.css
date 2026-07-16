@@ -4,6 +4,6 @@
 
 @layer base {
   body {
-    @apply bg-white text-gray-900 antialiased;
+    @apply bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
   }
 }
