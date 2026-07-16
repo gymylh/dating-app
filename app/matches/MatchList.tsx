@@ -6,6 +6,7 @@ import { Heart, MessageCircle } from 'lucide-react'
 import type { MatchSummary } from '@/types/match'
 import { unmatch } from './actions'
 import { EmptyState } from '@/components/shared/EmptyState'
+import { ProfilePhoto } from '@/components/shared/ProfilePhoto'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 
@@ -31,16 +32,14 @@ export function MatchList({ initialMatches }: { initialMatches: MatchSummary[] }
   return (
     <div>
       {error && <p className="mb-4 rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600">{error}</p>}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="flex flex-col gap-4">
         {matches.map((match) => (
           <Card key={match.matchId} className="flex flex-col items-center gap-2 p-4 text-center">
-            {match.photoPath && (
-              <img
-                src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${match.userId}`}
-                alt={`${match.name}'s profile photo`}
-                className="h-32 w-full rounded-xl object-cover"
-              />
-            )}
+            <ProfilePhoto
+              src={match.photoPath ? `${process.env.NEXT_PUBLIC_API_URL}/photos/${match.userId}` : null}
+              alt={`${match.name}'s profile photo`}
+              className="h-32 w-full rounded-xl"
+            />
             <h2 className="text-sm font-semibold text-gray-900">
               {match.name}
               {match.age !== null ? `, ${match.age}` : ''}

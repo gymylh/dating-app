@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { Heart, X } from 'lucide-react'
 import type { Profile } from '@/types/profile'
+import { ProfilePhoto } from '@/components/shared/ProfilePhoto'
 import { Button } from '@/components/ui/button'
 
 const SWIPE_THRESHOLD_PX = 100
@@ -51,13 +52,11 @@ export function SwipeCard({ profile, onSwipe }: { profile: Profile; onSwipe: (li
       onPointerUp={handlePointerUp}
       onPointerLeave={handlePointerUp}
     >
-      {profile.photoPath && (
-        <img
-          src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${profile.id}`}
-          alt={`${profile.name}'s profile photo`}
-          className="h-80 w-full object-cover"
-        />
-      )}
+      <ProfilePhoto
+        src={profile.photoPath ? `${process.env.NEXT_PUBLIC_API_URL}/photos/${profile.id}` : null}
+        alt={`${profile.name}'s profile photo`}
+        className="h-80 w-full"
+      />
       <div className="p-5">
         <h2 className="text-xl font-semibold text-gray-900">
           {profile.name}, {profile.age}
