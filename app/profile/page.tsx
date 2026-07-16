@@ -25,10 +25,14 @@ export default async function ProfilePage() {
 
   return (
     <main className="profile-page">
+      <nav className="page-nav">
+        <a href="/discover">Discover</a> · <a href="/matches">Matches</a>
+      </nav>
       <img src={photoUrl} alt={`${profile.name}'s profile photo`} />
       <h1>{profile.name}</h1>
       <p>Age: {profile.age}</p>
       <p>{profile.bio}</p>
+      {profile.city && <p>City: {profile.city}</p>}
       <a href="/profile/edit">Edit profile</a>
       <form action={logout}>
         <button type="submit">Log out</button>

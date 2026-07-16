@@ -86,3 +86,12 @@ body {
   border-radius: 50%;
   object-fit: cover;
 }
+
+.page-nav {
+  text-align: center;
+  padding: 1rem;
+}
+
+.page-nav a {
+  color: var(--color-brand-brown);
+}

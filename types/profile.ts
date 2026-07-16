@@ -4,5 +4,6 @@ export type Profile = {
   age: number
   bio: string | null
   photoPath: string | null
+  city: string | null
   createdAt: string
 }

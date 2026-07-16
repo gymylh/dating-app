@@ -17,6 +17,12 @@ export async function updateProfile(_prevState: EditProfileState, formData: Form
   const payload = new FormData()
   payload.set('name', formData.get('name') ?? '')
   payload.set('bio', formData.get('bio') ?? '')
+
+  const city = formData.get('city')
+  if (typeof city === 'string' && city.length > 0) {
+    payload.set('city', city)
+  }
+
   const photo = formData.get('photo')
   if (photo instanceof File && photo.size > 0) {
     payload.set('photo', photo)

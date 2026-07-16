@@ -1,6 +1,7 @@
 'use client'
 
 import { useFormState, useFormStatus } from 'react-dom'
+import { CITY_NAMES } from '@/lib/cities'
 import type { Profile } from '@/types/profile'
 import { updateProfile, type EditProfileState } from './actions'
 
@@ -29,6 +30,17 @@ export function EditProfileForm({ profile }: { profile: Profile }) {
         <label>
           Bio
           <textarea name="bio" defaultValue={profile.bio ?? ''} />
+        </label>
+        <label>
+          City
+          <select name="city" defaultValue={profile.city ?? ''}>
+            <option value="">Not set</option>
+            {CITY_NAMES.map((city) => (
+              <option key={city} value={city}>
+                {city}
+              </option>
+            ))}
+          </select>
         </label>
         <label>
           Replace profile photo
