@@ -1,10 +1,16 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { Search } from 'lucide-react'
 import type { QueueFilters } from '@/types/discovery'
 import type { Profile } from '@/types/profile'
 import { fetchQueue, swipe } from './actions'
 import { SwipeCard } from './SwipeCard'
+import { AppShell } from '@/components/shared/AppShell'
+import { EmptyState } from '@/components/shared/EmptyState'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
 
 const REFILL_THRESHOLD = 5
 
@@ -59,57 +65,72 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
   const top = queue[0]
 
   return (
-    <main className="discover-page">
-      <nav className="page-nav">
-        <a href="/profile">My profile</a> · <a href="/matches">Matches</a> · <a href="/messages">Messages</a>
-      </nav>
-
+    <AppShell>
       <form
-        className="filters"
+        className="flex flex-wrap items-end justify-center gap-3"
         onSubmit={(e) => {
           e.preventDefault()
           applyFilters()
         }}
       >
-        <label>
+        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600">
           Min age
-          <input type="number" min={18} value={minAge} onChange={(e) => setMinAge(e.target.value)} />
+          <Input
+            type="number"
+            min={18}
+            value={minAge}
+            onChange={(e) => setMinAge(e.target.value)}
+            className="h-9 w-20"
+          />
         </label>
-        <label>
+        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600">
           Max age
-          <input type="number" min={18} value={maxAge} onChange={(e) => setMaxAge(e.target.value)} />
+          <Input
+            type="number"
+            min={18}
+            value={maxAge}
+            onChange={(e) => setMaxAge(e.target.value)}
+            className="h-9 w-20"
+          />
         </label>
-        <label>
+        <label className="flex flex-col gap-1 text-xs font-medium text-gray-600">
           Max distance (km)
-          <input
+          <Input
             type="number"
             min={1}
             value={maxDistanceKm}
             onChange={(e) => setMaxDistanceKm(e.target.value)}
             disabled={!ownCity}
+            className="h-9 w-24"
           />
         </label>
-        <button type="submit" disabled={isApplying}>
-          Apply filters
-        </button>
+        <Button type="submit" size="icon" disabled={isApplying} aria-label="Apply filters">
+          <Search className="h-4 w-4" />
+        </Button>
       </form>
-      {!ownCity && <p className="filters-hint">Set your city in your profile to filter by distance.</p>}
-
-      {top ? (
-        <SwipeCard profile={top} onSwipe={(liked) => handleSwipe(top, liked)} />
-      ) : (
-        <p className="empty-state">No more profiles. Try loosening your filters.</p>
+      {!ownCity && (
+        <p className="mt-2 text-center text-xs text-gray-400">Set your city in your profile to filter by distance.</p>
       )}
 
-      {matchName && (
-        <div className="match-modal">
-          <div className="match-modal-content">
-            <h2>It&apos;s a match!</h2>
-            <p>You and {matchName} liked each other.</p>
-            <button onClick={() => setMatchName(null)}>Keep swiping</button>
+      <div className="mt-6">
+        {top ? (
+          <SwipeCard profile={top} onSwipe={(liked) => handleSwipe(top, liked)} />
+        ) : (
+          <EmptyState icon={Search} message="No more profiles. Try loosening your filters." />
+        )}
+      </div>
+
+      <Dialog open={matchName !== null} onOpenChange={(open) => !open && setMatchName(null)}>
+        <DialogContent>
+          <div className="rounded-2xl bg-gradient-to-br from-brand-from to-brand-to p-6 text-center text-white">
+            <h2 className="text-2xl font-bold">It&apos;s a match!</h2>
+            <p className="mt-2 text-white/90">You and {matchName} liked each other.</p>
           </div>
-        </div>
-      )}
-    </main>
+          <Button className="mt-4 w-full" onClick={() => setMatchName(null)}>
+            Keep swiping
+          </Button>
+        </DialogContent>
+      </Dialog>
+    </AppShell>
   )
 }

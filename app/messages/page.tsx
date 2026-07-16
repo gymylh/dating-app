@@ -1,7 +1,12 @@
 import { redirect } from 'next/navigation'
+import Link from 'next/link'
+import { MessageCircle } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
 import { getAuthCookie } from '@/lib/auth-cookie'
 import type { MatchSummary } from '@/types/match'
+import { AppShell } from '@/components/shared/AppShell'
+import { EmptyState } from '@/components/shared/EmptyState'
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 
 export default async function MessagesPage() {
   const token = getAuthCookie()
@@ -22,31 +27,37 @@ export default async function MessagesPage() {
   })
 
   return (
-    <main className="messages-page">
-      <nav className="page-nav">
-        <a href="/profile">My profile</a> · <a href="/discover">Discover</a> · <a href="/matches">Matches</a>
-      </nav>
+    <AppShell>
       {sorted.length === 0 ? (
-        <p className="empty-state">No matches yet. Go swipe on the Discover page!</p>
+        <EmptyState icon={MessageCircle} message="No matches yet. Go swipe on the Discover page!" />
       ) : (
-        sorted.map((match) => (
-          <a className="message-row" href={`/messages/${match.matchId}`} key={match.matchId}>
-            {match.photoPath && (
-              <img
-                src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${match.userId}`}
-                alt={`${match.name}'s profile photo`}
-              />
-            )}
-            <div className="message-row-info">
-              <h2>{match.name}</h2>
-              <p>{match.lastMessage ? match.lastMessage.body : 'Say hello!'}</p>
-            </div>
-            <span className="message-row-time">
-              {new Date(match.lastMessage?.createdAt ?? match.matchedAt).toLocaleDateString()}
-            </span>
-          </a>
-        ))
+        <div className="flex flex-col divide-y divide-gray-100">
+          {sorted.map((match) => (
+            <Link
+              key={match.matchId}
+              href={`/messages/${match.matchId}`}
+              className="flex items-center gap-3 py-3 transition-colors hover:bg-gray-50"
+            >
+              <Avatar className="h-12 w-12">
+                <AvatarImage
+                  src={`${process.env.NEXT_PUBLIC_API_URL}/photos/${match.userId}`}
+                  alt={`${match.name}'s profile photo`}
+                />
+                <AvatarFallback>{match.name.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate text-sm font-semibold text-gray-900">{match.name}</h2>
+                <p className="truncate text-sm text-gray-500">
+                  {match.lastMessage ? match.lastMessage.body : 'Say hello!'}
+                </p>
+              </div>
+              <span className="shrink-0 text-xs text-gray-400">
+                {new Date(match.lastMessage?.createdAt ?? match.matchedAt).toLocaleDateString()}
+              </span>
+            </Link>
+          ))}
+        </div>
       )}
-    </main>
+    </AppShell>
   )
 }

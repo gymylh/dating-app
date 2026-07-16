@@ -1,16 +1,20 @@
 'use client'
 
+import Link from 'next/link'
 import { useFormState, useFormStatus } from 'react-dom'
 import { login, type LoginState } from './actions'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Card } from '@/components/ui/card'
 
 const initialState: LoginState = { error: null }
 
 function SubmitButton() {
   const { pending } = useFormStatus()
   return (
-    <button type="submit" disabled={pending}>
+    <Button type="submit" disabled={pending} className="w-full">
       {pending ? 'Logging in…' : 'Log in'}
-    </button>
+    </Button>
   )
 }
 
@@ -18,20 +22,28 @@ export default function LoginPage() {
   const [state, formAction] = useFormState(login, initialState)
 
   return (
-    <main className="auth-page">
-      <h1>Log in to Bambi</h1>
-      <form action={formAction}>
-        <label>
-          Email
-          <input type="email" name="email" required />
-        </label>
-        <label>
-          Password
-          <input type="password" name="password" required />
-        </label>
-        {state.error && <p className="form-error">{state.error}</p>}
-        <SubmitButton />
-      </form>
+    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-from/10 to-brand-to/10 px-4">
+      <Card className="w-full max-w-sm p-8">
+        <h1 className="text-center text-2xl font-semibold text-gray-900">Log in to Bambi</h1>
+        <form action={formAction} className="mt-6 flex flex-col gap-4">
+          <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
+            Email
+            <Input type="email" name="email" required />
+          </label>
+          <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
+            Password
+            <Input type="password" name="password" required />
+          </label>
+          {state.error && <p className="rounded-xl bg-red-50 px-4 py-2 text-sm text-red-600">{state.error}</p>}
+          <SubmitButton />
+        </form>
+        <p className="mt-6 text-center text-sm text-gray-500">
+          No account?{' '}
+          <Link href="/signup" className="font-medium text-brand">
+            Sign up
+          </Link>
+        </p>
+      </Card>
     </main>
   )
 }
