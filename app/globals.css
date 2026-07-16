@@ -95,3 +95,74 @@ body {
 .page-nav a {
   color: var(--color-brand-brown);
 }
+
+.discover-page {
+  max-width: 480px;
+  margin: 0 auto 3rem;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.filters-hint {
+  color: var(--color-brand-brown);
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.swipe-card {
+  border: 1px solid var(--color-brand-brown-light);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.swipe-card img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.swipe-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.empty-state {
+  color: var(--color-text);
+  margin-top: 2rem;
+}
+
+.match-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.match-modal-content {
+  background: var(--color-white);
+  padding: 2rem;
+  border-radius: 1rem;
+  text-align: center;
+}
