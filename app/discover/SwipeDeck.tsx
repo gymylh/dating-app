@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { QueueFilters } from '@/types/discovery'
 import type { Profile } from '@/types/profile'
 import { fetchQueue, swipe } from './actions'
@@ -14,6 +14,7 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
   const [maxDistanceKm, setMaxDistanceKm] = useState('')
   const [matchName, setMatchName] = useState<string | null>(null)
   const [isApplying, setIsApplying] = useState(false)
+  const requestIdRef = useRef(0)
 
   function currentFilters(): QueueFilters {
     return {
@@ -25,8 +26,11 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
 
   async function applyFilters() {
     setIsApplying(true)
+    const requestId = ++requestIdRef.current
     const next = await fetchQueue(currentFilters())
-    setQueue(next)
+    if (requestIdRef.current === requestId) {
+      setQueue(next)
+    }
     setIsApplying(false)
   }
 
@@ -40,11 +44,14 @@ export function SwipeDeck({ ownCity, initialQueue }: { ownCity: string | null; i
     }
 
     if (remaining.length < REFILL_THRESHOLD) {
+      const requestId = requestIdRef.current
       const more = await fetchQueue(currentFilters())
-      setQueue((current) => {
-        const currentIds = new Set(current.map((p) => p.id))
-        return [...current, ...more.filter((p) => !currentIds.has(p.id))]
-      })
+      if (requestIdRef.current === requestId) {
+        setQueue((current) => {
+          const currentIds = new Set(current.map((p) => p.id))
+          return [...current, ...more.filter((p) => !currentIds.has(p.id))]
+        })
+      }
     }
   }
 
